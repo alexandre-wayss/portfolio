@@ -676,7 +676,7 @@ export const principles: Principle[] = [
 
 export const timeline: TimelineEntry[] = [
   {
-    period: { pt: "2021 — 2023", en: "2021 — 2023" },
+    period: { pt: "2020 — 2023", en: "2020 — 2023" },
     title: {
       pt: "Técnico em Informática para Internet",
       en: "IT Technician for Internet",
@@ -688,7 +688,7 @@ export const timeline: TimelineEntry[] = [
     },
   },
   {
-    period: { pt: "2024 — Atual", en: "2024 — Present" },
+    period: { pt: "2023 — Atual", en: "2023 — Present" },
     title: {
       pt: "Bacharelado em Ciência da Computação",
       en: "B.Sc. in Computer Science",
