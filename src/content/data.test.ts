@@ -69,7 +69,7 @@ describe("portfolio content data", () => {
   it("includes contact assets (resume PDF and OG image) and both PT/EN dictionaries", () => {
     expect(contactInfo.email).toBe("alexandre.wayss@sou.unijui.edu.br");
     expect(contactInfo.linkedin).toBe(
-      "https://www.linkedin.com/in/alexandre-wayss-181330266/"
+      "https://www.linkedin.com/in/alexandre-wayss/"
     );
     expect(
       fs.existsSync(path.join(publicDir, contactInfo.resumePdf.replace(/^\//, "")))

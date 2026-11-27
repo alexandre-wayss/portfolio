@@ -35,13 +35,13 @@ export function Hero() {
       />
 
       <div className="relative mx-auto max-w-6xl px-4 pt-14 pb-16 sm:px-6 sm:pt-20 sm:pb-20 lg:px-8 lg:pt-24">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left column: headline & CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7"
+            className="min-w-0 lg:col-span-7"
           >
             <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-surface/90 px-3.5 py-1.5 text-xs font-medium text-ink shadow-xs">
               <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -126,7 +126,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5"
+            className="min-w-0 lg:col-span-5"
           >
             <a href="#project-mastersync" className="block rounded-2xl transition-transform hover:-translate-y-0.5">
               <DeviceFrame

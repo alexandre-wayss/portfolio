@@ -14,7 +14,7 @@ export const contactInfo = {
   handle: "@alexandre-wayss",
   email: "alexandre.wayss@sou.unijui.edu.br",
   github: "https://github.com/alexandre-wayss",
-  linkedin: "https://www.linkedin.com/in/alexandre-wayss-181330266/",
+  linkedin: "https://www.linkedin.com/in/alexandre-wayss/",
   roadmap: "https://github.com/alexandre-wayss/engineering-roadmap",
   resumePdf: "/curriculo-alexandre-wayss.pdf",
 } as const;
@@ -37,7 +37,7 @@ export const dictionary: Record<Locale, SiteDictionary> = {
       titleStart: "Construo produtos reais ",
       titleAccent: "da ideia à entrega.",
       subtitle:
-        "Estudante do 6º semestre de Ciência da Computação na UNIJUÍ e técnico pelo CTISM/UFSM. Desenvolvo apps nativos, aplicações web em React e APIs com foco em acabamento, testes e distribuição.",
+        "Estudante do 6º semestre de Ciência da Computação na UNIJUÍ e técnico pelo CTISM/UFSM. Desenvolvo apps nativos e aplicações web em React integradas a APIs, com foco em acabamento, testes e distribuição.",
       primaryCta: "Explorar projetos",
       secondaryCta: "Baixar currículo",
       copyEmail: "Copiar e-mail",
@@ -283,7 +283,7 @@ export const projects: Project[] = [
       },
       {
         id: "overview",
-        src: "/projects/mastersync/visao-geral-escuro.png",
+        src: "/projects/mastersync/visao-geral-escuro.webp",
         tabLabel: { pt: "Visão geral", en: "Overview" },
         alt: {
           pt: "Tela de visão geral do masterSync no macOS mostrando status do dispositivo Android conectado",
@@ -292,7 +292,7 @@ export const projects: Project[] = [
       },
       {
         id: "sms",
-        src: "/projects/mastersync/sms-escuro.png",
+        src: "/projects/mastersync/sms-escuro.webp",
         tabLabel: { pt: "Mensagens SMS", en: "SMS" },
         alt: {
           pt: "Interface de leitura e envio de SMS no macOS pelo masterSync",
@@ -301,7 +301,7 @@ export const projects: Project[] = [
       },
       {
         id: "files",
-        src: "/projects/mastersync/arquivos-escuro.png",
+        src: "/projects/mastersync/arquivos-escuro.webp",
         tabLabel: { pt: "Arquivos", en: "Files" },
         alt: {
           pt: "Navegador de arquivos do Android dentro do app macOS do masterSync",
@@ -353,7 +353,7 @@ export const projects: Project[] = [
     media: [
       {
         id: "main",
-        src: "/projects/brisa/brisa-main.png",
+        src: "/projects/brisa/brisa-main.webp",
         tabLabel: { pt: "Biblioteca de sons", en: "Sound mixer" },
         alt: {
           pt: "Tela principal do Brisa no macOS com controles de sons ambientes e mixagem",
@@ -362,7 +362,7 @@ export const projects: Project[] = [
       },
       {
         id: "break",
-        src: "/projects/brisa/brisa-break-screen.png",
+        src: "/projects/brisa/brisa-break-screen.webp",
         tabLabel: { pt: "Tela de pausa", en: "Break screen" },
         alt: {
           pt: "Tela de pausa do timer Pomodoro no Brisa",
@@ -402,7 +402,7 @@ export const projects: Project[] = [
         "Leitor de PDF/EPUB integrado com flashcards, guias de estudo via Ollama e OCR de área da tela no desktop.",
       ],
       en: [
-        "Fixed Supabase sync race conditions affecting habit tracking and course deletion.",
+        "Fixed Supabase sync bugs affecting habit tracking and course deletion.",
         "Expanded Playwright E2E test coverage and added validation for JSON backup export and restore.",
         "Integrated PDF/EPUB reader, Ollama-generated flashcards, and desktop screen-region OCR shortcuts.",
       ],
@@ -432,7 +432,7 @@ export const projects: Project[] = [
       },
       {
         id: "today",
-        src: "/projects/masterstudy/hoje.png",
+        src: "/projects/masterstudy/hoje.webp",
         tabLabel: { pt: "Painel Hoje", en: "Today view" },
         alt: {
           pt: "Painel diário do masterStudy com tarefas, hábitos e cronograma",
@@ -441,7 +441,7 @@ export const projects: Project[] = [
       },
       {
         id: "reader",
-        src: "/projects/masterstudy/leitor.png",
+        src: "/projects/masterstudy/leitor.webp",
         tabLabel: { pt: "Leitor PDF/EPUB", en: "PDF/EPUB reader" },
         alt: {
           pt: "Leitor de documentos e anotações do masterStudy",
@@ -450,7 +450,7 @@ export const projects: Project[] = [
       },
       {
         id: "studio",
-        src: "/projects/masterstudy/estudio.png",
+        src: "/projects/masterstudy/estudio.webp",
         tabLabel: { pt: "Estúdio IA", en: "AI studio" },
         alt: {
           pt: "Estúdio de estudos com geração local por IA no masterStudy",
@@ -502,13 +502,13 @@ export const projects: Project[] = [
     media: [
       {
         id: "home",
-        src: "/projects/appetit/home-desktop.png",
+        src: "/projects/appetit/home-desktop.webp",
         tabLabel: { pt: "Home + Mobile", en: "Home + Mobile" },
         alt: {
           pt: "Página inicial do Appetit no desktop com fachada de bistrô e carrossel de pratos",
           en: "Appetit desktop homepage featuring bistro storefront and dish carousel",
         },
-        mobileOverlaySrc: "/projects/appetit/home-mobile.png",
+        mobileOverlaySrc: "/projects/appetit/home-mobile.webp",
         mobileOverlayAlt: {
           pt: "Versão mobile responsiva da página inicial do Appetit",
           en: "Responsive mobile view of the Appetit homepage",
@@ -516,7 +516,7 @@ export const projects: Project[] = [
       },
       {
         id: "menu",
-        src: "/projects/appetit/pratos-desktop.png",
+        src: "/projects/appetit/pratos-desktop.webp",
         tabLabel: { pt: "Cardápio", en: "Menu" },
         alt: {
           pt: "Página de cardápio do Appetit com categorias e pratos",
@@ -525,7 +525,7 @@ export const projects: Project[] = [
       },
       {
         id: "order",
-        src: "/projects/appetit/pedido-desktop.png",
+        src: "/projects/appetit/pedido-desktop.webp",
         tabLabel: { pt: "Checkout", en: "Checkout" },
         alt: {
           pt: "Tela de checkout e envio de pedido do Appetit",
@@ -534,7 +534,7 @@ export const projects: Project[] = [
       },
       {
         id: "tracking",
-        src: "/projects/appetit/meus-pedidos-desktop.png",
+        src: "/projects/appetit/meus-pedidos-desktop.webp",
         tabLabel: { pt: "Meus pedidos", en: "Order history" },
         alt: {
           pt: "Histórico e acompanhamento de status dos pedidos no Appetit",
@@ -607,14 +607,12 @@ export const stackGroups: StackGroup[] = [
   {
     id: "backend",
     icon: "database",
-    title: { pt: "Backend & Dados", en: "Backend & Data" },
+    title: { pt: "Dados & Integração", en: "Data & Integration" },
     description: {
-      pt: "Integração com APIs REST, persistência local, autenticação e sincronização.",
-      en: "REST API integration, local persistence, authentication, and sync.",
+      pt: "Consumo de APIs REST, persistência local, autenticação e sincronização.",
+      en: "Consuming REST APIs, local persistence, authentication, and sync.",
     },
     items: [
-      { name: "Spring Boot", project: "appetit" },
-      { name: "Java 21" },
       { name: "Supabase", project: "masterstudy" },
       { name: "SQLite / SQL" },
       { name: "APIs REST", project: "appetit" },
@@ -648,8 +646,8 @@ export const principles: Principle[] = [
       en: "Fix the root cause before polishing.",
     },
     detail: {
-      pt: "Prefiro investigar race conditions, sincronização e contratos de API até entender o problema inteiro.",
-      en: "I investigate sync issues, race conditions, and API contracts until the whole failure mode makes sense.",
+      pt: "Antes de corrigir, reproduzo o erro e investigo sincronização, estado e contratos de API até entender o problema inteiro.",
+      en: "Before fixing, I reproduce the bug and dig into sync, state, and API contracts until the whole failure mode makes sense.",
     },
   },
   {
@@ -707,10 +705,10 @@ export const timeline: TimelineEntry[] = [
       pt: "Apps públicos para Web, macOS e Android",
       en: "Public apps across Web, macOS & Android",
     },
-    org: "masterCorehub & so-fmcs",
+    org: "masterCorehub · so-fmcs",
     detail: {
-      pt: "Lançamento e manutenção do masterStudy, Brisa, Appetit e masterSync com CI/CD e releases públicos.",
-      en: "Released and maintained masterStudy, Brisa, Appetit, and masterSync with CI/CD and public releases.",
+      pt: "Lancei e mantenho masterSync, Brisa e masterStudy com releases públicos e testes automatizados. Na UNIJUÍ, desenvolvi o Appetit em equipe.",
+      en: "Shipped and maintain masterSync, Brisa, and masterStudy with public releases and automated tests. At UNIJUÍ, built Appetit as part of a team.",
     },
   },
   {
@@ -719,10 +717,10 @@ export const timeline: TimelineEntry[] = [
       pt: "Buscando estágio em desenvolvimento",
       en: "Seeking a software engineering internship",
     },
-    org: "Web · Full-stack · Backend",
+    org: "Web · Mobile · Desktop",
     detail: {
-      pt: "Pronto para contribuir em times reais com React/TypeScript, APIs REST, sustentação, testes e aprendizado contínuo em Java e cloud.",
-      en: "Ready to contribute on real teams with React/TypeScript, REST APIs, maintenance, testing, and continuous growth in Java & cloud.",
+      pt: "Pronto para contribuir em times reais com React, apps nativos, integração com APIs REST e testes, enquanto aprofundo Java, backend e cloud.",
+      en: "Ready to contribute on real teams with React, native apps, REST API integration, and testing, while deepening Java, backend, and cloud.",
     },
     current: true,
   },

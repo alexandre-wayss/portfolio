@@ -39,9 +39,9 @@ function ProjectFeatureCard({
       id={`project-${project.slug}`}
       className="surface-card scroll-mt-24 rounded-2xl p-5 sm:p-7 lg:p-8"
     >
-      <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
         {/* Visual showcase */}
-        <div className={`lg:col-span-7 ${reversed ? "lg:order-2" : ""}`}>
+        <div className={`min-w-0 lg:col-span-7 ${reversed ? "lg:order-2" : ""}`}>
           {activeMedia && (
             <DeviceFrame
               frameType={project.frameType}
@@ -84,7 +84,7 @@ function ProjectFeatureCard({
         </div>
 
         {/* Project details */}
-        <div className={`lg:col-span-5 ${reversed ? "lg:order-1" : ""}`}>
+        <div className={`min-w-0 lg:col-span-5 ${reversed ? "lg:order-1" : ""}`}>
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-xs font-semibold text-accent">
               {project.index}

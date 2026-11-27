@@ -105,6 +105,6 @@ test.describe("Portfolio E2E", () => {
     expect(html).toContain("masterStudy");
     expect(html).toContain("Appetit");
     expect(html).toContain("alexandre.wayss@sou.unijui.edu.br");
-    expect(html).toContain("alexandre-wayss-181330266");
+    expect(html).toContain("linkedin.com/in/alexandre-wayss/");
   });
 });

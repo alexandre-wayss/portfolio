@@ -62,6 +62,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = locale === "pt" ? "pt-BR" : "en";
+    document.title =
+      locale === "pt"
+        ? "Alexandre Wayss — Desenvolvedor · Web, macOS & Android"
+        : "Alexandre Wayss — Developer · Web, macOS & Android";
   }, [locale]);
 
   const setLocale = useCallback((next: Locale) => {

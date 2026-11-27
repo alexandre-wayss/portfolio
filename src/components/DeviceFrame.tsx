@@ -26,23 +26,23 @@ export function DeviceFrame({
     <div className="relative">
       <div className="surface-card-elevated group overflow-hidden rounded-2xl">
         {/* Hardware window chrome */}
-        <div className="flex h-10 items-center justify-between border-b border-white/[0.07] bg-surface-2/90 px-4">
-          <div className="flex items-center gap-1.5" aria-hidden="true">
+        <div className="flex h-10 items-center gap-3 border-b border-white/[0.07] bg-surface-2/90 px-4">
+          <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
             <span className="h-2.5 w-2.5 rounded-full bg-white/15 transition-colors group-hover:bg-[#FF5F57]" />
             <span className="h-2.5 w-2.5 rounded-full bg-white/15 transition-colors group-hover:bg-[#FEBC2E]" />
             <span className="h-2.5 w-2.5 rounded-full bg-white/15 transition-colors group-hover:bg-[#28C840]" />
           </div>
 
           {frameType === "browser" ? (
-            <div className="flex max-w-[68%] items-center gap-1.5 rounded-md border border-white/[0.07] bg-canvas/80 px-3 py-1 font-mono text-[11px] text-muted">
+            <div className="mx-auto flex min-w-0 max-w-[68%] items-center gap-1.5 rounded-md border border-white/[0.07] bg-canvas/80 px-3 py-1 font-mono text-[11px] text-muted">
               <Lock className="h-2.5 w-2.5 shrink-0 text-status" aria-hidden="true" />
               <span className="truncate">{title}</span>
             </div>
           ) : (
-            <div className="truncate font-mono text-[11px] text-muted">{title}</div>
+            <div className="min-w-0 flex-1 truncate text-center font-mono text-[11px] text-muted">{title}</div>
           )}
 
-          <div className="w-10" aria-hidden="true" />
+          <div className="w-10 shrink-0" aria-hidden="true" />
         </div>
 
         {/* Screen viewport */}

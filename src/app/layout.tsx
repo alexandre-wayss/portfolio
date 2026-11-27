@@ -25,11 +25,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://alexandre-wayss.vercel.app"),
   title: "Alexandre Wayss — Desenvolvedor · Web, macOS & Android",
   description:
-    "Portfólio de Alexandre Wayss — Estudante de Ciência da Computação (UNIJUÍ) e técnico pelo CTISM/UFSM. Produtos reais em React, Next.js, Swift, Kotlin e Spring Boot.",
+    "Portfólio de Alexandre Wayss — Estudante de Ciência da Computação (UNIJUÍ) e técnico pelo CTISM/UFSM. Apps nativos para macOS e Android e aplicações web em React.",
   openGraph: {
     title: "Alexandre Wayss — Desenvolvedor · Web, macOS & Android",
     description:
-      "Produtos reais de ponta a ponta: interfaces web, apps nativos para macOS e Android, testes automatizados e APIs REST.",
+      "Produtos reais de ponta a ponta: interfaces web, apps nativos para macOS e Android, testes automatizados e releases públicos.",
     type: "website",
     locale: "pt_BR",
     images: [
