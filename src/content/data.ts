@@ -64,7 +64,7 @@ export const dictionary: Record<Locale, SiteDictionary> = {
       subtitle:
         "Da interface reativa ao empacotamento nativo e CI/CD. Clique em uma tecnologia destacada para ir direto ao projeto em que ela roda.",
       projectHint: "Ver no projeto",
-      deepeningTitle: "Aprofundando agora",
+      deepeningTitle: "Estudando agora",
       deepeningCta: "Ver roadmap no GitHub",
     },
     journeySection: {
@@ -150,7 +150,7 @@ export const dictionary: Record<Locale, SiteDictionary> = {
       subtitle:
         "From reactive web interfaces to native packaging and CI/CD. Click a linked technology to jump directly to the project using it.",
       projectHint: "View project",
-      deepeningTitle: "Currently deepening",
+      deepeningTitle: "Currently studying",
       deepeningCta: "View roadmap on GitHub",
     },
     journeySection: {
@@ -636,7 +636,7 @@ export const stackGroups: StackGroup[] = [
   },
 ];
 
-export const currentlyDeepening = ["Java 21", "Linux", "Docker", "AWS", "SRE"];
+export const currentlyDeepening = ["Docker", "AWS", "SRE"];
 
 export const principles: Principle[] = [
   {
