@@ -21,10 +21,12 @@ export const projectContributions: Record<ProjectSlug, Localized> = {
 
 export const cadernoCopy = {
   pt: {
-    intro: "Desenvolvo apps para macOS, Android e web. Criei o",
-    introEnd: "um app que conecta o Android ao Mac pela rede local.",
-    educationIntro: "Estudo Ciência da Computação na UNIJUÍ e comecei a desenvolver para a web no curso técnico em Informática para Internet do CTISM/UFSM.",
-    availability: "Estou procurando estágio em desenvolvimento.",
+    intro: "Sou Alexandre Wayss, estudante de Ciência da Computação na UNIJUÍ. Comecei a desenvolver para a web no curso técnico em Informática para Internet do CTISM/UFSM. Desde então, criei e publiquei apps para macOS, Android e web.",
+    projectsIntro: "Gosto de criar ferramentas para tarefas que fazem parte da minha rotina. Criei o",
+    masterSyncDescription: "para acessar notificações e arquivos do Android no Mac pela rede local. Desenvolvi o",
+    studyHubDescription: "para organizar anotações e tarefas e transformar materiais de aula em flashcards com IA local. No",
+    brisaDescription: ", reuni sons ambientes, timer Pomodoro e rotinas de foco em um app para macOS que posso controlar pela barra de menus.",
+    availability: "Tenho mais prática com Swift e React e venho aprofundando Java com Spring Boot. Minha base em programação, estruturas de dados e integração com APIs me ajuda a aprender outras linguagens e a contribuir com a stack da equipe. Busco oportunidades em engenharia de software em que eu possa desenvolver funcionalidades, aprender com revisões de código e acompanhar as entregas até a produção.",
     skip: "Pular para o conteúdo",
     projects: "Projetos",
     resume: "Currículo",
@@ -51,10 +53,12 @@ export const cadernoCopy = {
     changeTheme: "Trocar tema",
   },
   en: {
-    intro: "I build apps for macOS, Android, and the web. I created",
-    introEnd: "an app that connects Android phones to Macs over a local network.",
-    educationIntro: "I’m studying Computer Science at UNIJUÍ and got my start in web development during my technical training at CTISM/UFSM.",
-    availability: "I’m seeking a software development internship.",
+    intro: "I’m Alexandre Wayss, a Computer Science student at UNIJUÍ. I started building websites during my technical program at CTISM/UFSM. Since then, I’ve built and released apps for macOS, Android, and the web.",
+    projectsIntro: "I like building tools for things I do every day. I created",
+    masterSyncDescription: "to access Android notifications and files from my Mac over a local network. I built",
+    studyHubDescription: "to organize notes and assignments and use local AI to turn course materials into flashcards. With",
+    brisaDescription: ", I brought ambient sounds, a Pomodoro timer, and focus routines into a macOS app I can control from the menu bar.",
+    availability: "Most of my hands-on experience is with Swift and React, and I’m building on that with Java and Spring Boot. My foundation in programming, data structures, and API integration helps me pick up new languages and work with the tools a team uses. I’m looking for opportunities in software engineering where I can build features, learn from code reviews, and see my work through to production.",
     skip: "Skip to content",
     projects: "Projects",
     resume: "Résumé",

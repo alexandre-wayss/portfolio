@@ -52,8 +52,12 @@ function Profile() {
         <CadernoTools />
       </div>
       <div className="caderno-bio">
-        <p>{copy.intro} <Link href={projectUrl("mastersync")}>masterSync</Link>, {copy.introEnd}</p>
-        <p>{copy.educationIntro}</p>
+        <p>{copy.intro}</p>
+        <p>
+          {copy.projectsIntro} <Link href={projectUrl("mastersync")}>masterSync</Link>{" "}
+          {copy.masterSyncDescription} <Link href={projectUrl("masterstudy")}>StudyHub</Link>{" "}
+          {copy.studyHubDescription} <Link href={projectUrl("brisa")}>Brisa</Link>{copy.brisaDescription}
+        </p>
         <p>{copy.availability}</p>
       </div>
       <CadernoContacts showStack />
