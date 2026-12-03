@@ -1,0 +1,22 @@
+{
+  "Swift": "orange",
+  "SwiftUI": "blue",
+  "AppKit": "blue",
+  "Kotlin": "violet",
+  "Jetpack Compose": "green",
+  "Material 3": "violet",
+  "ADB": "green",
+  "AVFoundation": "rose",
+  "App Intents": "violet",
+  "WidgetKit": "blue",
+  "React": "blue",
+  "JavaScript": "amber",
+  "Vite": "violet",
+  "Electron": "blue",
+  "Supabase": "green",
+  "Ollama": "neutral",
+  "Playwright": "green",
+  "Tailwind CSS": "blue",
+  "React Router": "rose",
+  "Spring Boot": "green"
+}

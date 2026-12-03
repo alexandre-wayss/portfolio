@@ -1,5 +1,7 @@
 export type Locale = "pt" | "en";
 
+export type Localized<T = string> = Record<Locale, T>;
+
 export type Platform = "web" | "macos" | "android";
 
 export type ProjectSlug = "mastersync" | "brisa" | "masterstudy" | "appetit";
@@ -7,28 +9,34 @@ export type ProjectSlug = "mastersync" | "brisa" | "masterstudy" | "appetit";
 export interface ProjectLink {
   kind: "live" | "code" | "download";
   href: string;
-  label: Record<Locale, string>;
+  label: Localized;
 }
 
 export interface ProjectMedia {
   id: string;
+  kind: "image" | "video";
   src: string;
-  tabLabel: Record<Locale, string>;
-  alt: Record<Locale, string>;
-  mobileOverlaySrc?: string;
-  mobileOverlayAlt?: Record<Locale, string>;
+  /** First frame shown before a video plays (and instead of it under reduced motion). */
+  poster?: string;
+  width: number;
+  height: number;
+  /** Phone screenshots render narrower, in a rounded device shape. */
+  device?: "phone";
+  caption: Localized;
+  alt: Localized;
 }
 
 export interface Project {
   slug: ProjectSlug;
-  index: string;
   name: string;
   platforms: Platform[];
-  frameType: "macos" | "browser";
-  frameTitle: string;
-  subtitle: Record<Locale, string>;
-  summary: Record<Locale, string>;
-  highlights: Record<Locale, string[]>;
+  /** Backdrop the screens sit on, sampled from the app's own palette. */
+  plate: string;
+  plateTone: "dark" | "light";
+  context: Localized;
+  subtitle: Localized;
+  summary: Localized;
+  highlights: Localized<string[]>;
   tech: string[];
   links: ProjectLink[];
   media: ProjectMedia[];
@@ -37,10 +45,9 @@ export interface Project {
 export interface ExtraProject {
   id: string;
   name: string;
-  description: Record<Locale, string>;
+  description: Localized;
   tech: string[];
   href: string;
-  label: Record<Locale, string>;
 }
 
 export interface StackItem {
@@ -50,29 +57,21 @@ export interface StackItem {
 
 export interface StackGroup {
   id: string;
-  icon: "globe" | "laptop" | "database" | "shield";
-  title: Record<Locale, string>;
-  description: Record<Locale, string>;
+  title: Localized;
   items: StackItem[];
 }
 
 export interface Principle {
-  number: string;
-  title: Record<Locale, string>;
-  detail: Record<Locale, string>;
+  title: Localized;
+  detail: Localized;
 }
 
 export interface TimelineEntry {
-  period: Record<Locale, string>;
-  title: Record<Locale, string>;
+  period: Localized;
+  title: Localized;
   org: string;
-  detail: Record<Locale, string>;
+  detail: Localized;
   current?: boolean;
-}
-
-export interface ProofMetric {
-  value: string;
-  label: Record<Locale, string>;
 }
 
 export interface SiteDictionary {
@@ -84,63 +83,53 @@ export interface SiteDictionary {
     resume: string;
     menu: string;
     closeMenu: string;
+    primaryLabel: string;
     commandHint: string;
+    languageLabel: string;
   };
   hero: {
-    status: string;
-    eyebrow: string;
-    titleStart: string;
-    titleAccent: string;
-    subtitle: string;
-    primaryCta: string;
-    secondaryCta: string;
-    copyEmail: string;
+    availability: string;
+    statement: string;
+    background: string;
+    resumeCta: string;
+    emailCta: string;
     emailCopied: string;
-    showcaseBadge: string;
-    showcaseCaption: string;
+    indexLabel: string;
   };
   projectsSection: {
-    eyebrow: string;
     title: string;
-    subtitle: string;
-    filters: {
-      all: string;
-      web: string;
-      macos: string;
-      android: string;
-    };
-    alsoHeading: string;
+    intro: string;
+    contributionTitle: string;
+    techTitle: string;
+    alsoTitle: string;
+    screensLabel: string;
   };
   stackSection: {
-    eyebrow: string;
     title: string;
-    subtitle: string;
-    projectHint: string;
-    deepeningTitle: string;
-    deepeningCta: string;
+    intro: string;
+    usedIn: string;
+    studyingTitle: string;
+    roadmapCta: string;
   };
   journeySection: {
-    eyebrow: string;
     title: string;
     bio: string;
     principlesTitle: string;
     timelineTitle: string;
   };
   contactSection: {
-    eyebrow: string;
-    availability: string;
     title: string;
-    subtitle: string;
+    intro: string;
     emailLabel: string;
     copyAction: string;
     copiedAction: string;
-    sendEmail: string;
     resumeLabel: string;
     resumeMeta: string;
   };
   commandPalette: {
     placeholder: string;
     empty: string;
+    dialogLabel: string;
     sectionsGroup: string;
     projectsGroup: string;
     actionsGroup: string;
@@ -148,8 +137,6 @@ export interface SiteDictionary {
     emailCopiedToast: string;
     downloadResume: string;
     switchLanguage: string;
-    openCode: string;
-    openLive: string;
     shortcutHint: string;
   };
   footer: {

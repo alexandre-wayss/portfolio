@@ -8,7 +8,7 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import { MotionConfig } from "framer-motion";
+import { updatePreferenceQuery } from "@/content/caderno";
 import type { Locale } from "@/content/types";
 
 interface LanguageContextValue {
@@ -52,6 +52,24 @@ function getServerLocaleSnapshot(): Locale {
   return "pt";
 }
 
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(onStoreChange: () => void): () => void {
+  if (typeof window === "undefined" || !window.matchMedia) return () => {};
+  const query = window.matchMedia(REDUCED_MOTION_QUERY);
+  query.addEventListener("change", onStoreChange);
+  return () => query.removeEventListener("change", onStoreChange);
+}
+
+/** True when the visitor asked the OS for less motion. */
+export function usePrefersReducedMotion(): boolean {
+  return useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia?.(REDUCED_MOTION_QUERY).matches ?? false,
+    () => false
+  );
+}
+
 export function Providers({ children }: { children: React.ReactNode }) {
   const locale = useSyncExternalStore(
     subscribeLocale,
@@ -62,10 +80,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = locale === "pt" ? "pt-BR" : "en";
-    document.title =
-      locale === "pt"
-        ? "Alexandre Wayss — Desenvolvedor · Web, macOS & Android"
-        : "Alexandre Wayss — Developer · Web, macOS & Android";
   }, [locale]);
 
   const setLocale = useCallback((next: Locale) => {
@@ -74,6 +88,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     } catch {
       // Ignore storage errors in restricted contexts.
     }
+    updatePreferenceQuery("lang", next);
     window.dispatchEvent(new Event(LOCALE_EVENT));
   }, []);
 
@@ -95,13 +110,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <LanguageContext.Provider value={{ locale, setLocale, toggleLocale }}>
-        <CommandPaletteContext.Provider value={{ open, setOpen }}>
-          {children}
-        </CommandPaletteContext.Provider>
-      </LanguageContext.Provider>
-    </MotionConfig>
+    <LanguageContext.Provider value={{ locale, setLocale, toggleLocale }}>
+      <CommandPaletteContext.Provider value={{ open, setOpen }}>
+        {children}
+      </CommandPaletteContext.Provider>
+    </LanguageContext.Provider>
   );
 }
 

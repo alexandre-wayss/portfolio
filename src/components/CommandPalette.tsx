@@ -1,115 +1,90 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  ArrowUpRight,
-  Check,
-  Copy,
-  FileDown,
-  FolderGit2,
-  Hash,
-  Languages,
-  Search,
-  X,
-} from "lucide-react";
 import { contactInfo, dictionary, projects } from "@/content/data";
+import { ui } from "@/content/ui";
+import { projectIcon } from "./Desk";
+import { PixelIcon, type PixelIconName } from "./PixelIcon";
 import { useCommandPalette, useLanguage } from "./Providers";
+import { useWorkspace } from "./Workspace";
 
 interface PaletteItem {
   id: string;
-  group: "sections" | "projects" | "actions";
+  group: "sections" | "projects" | "actions" | "desk";
   label: string;
   hint?: string;
   keywords: string;
-  icon: "hash" | "project" | "copy" | "download" | "lang" | "external";
+  icon: PixelIconName;
   onSelect: () => void;
 }
 
-function CommandPaletteDialog() {
+const normalize = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "");
+
+/** Spotlight: the ⌘K command palette in the stack's own chrome. */
+function SpotlightDialog() {
   const { setOpen } = useCommandPalette();
   const { locale, toggleLocale } = useLanguage();
+  const ws = useWorkspace();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [copied, setCopied] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
 
   const t = dictionary[locale].commandPalette;
   const navT = dictionary[locale].nav;
+  const s = ui[locale].spotlight;
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      inputRef.current?.focus();
-    }, 20);
-    return () => window.clearTimeout(timer);
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    inputRef.current?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus?.();
+    };
   }, []);
 
-  const jumpTo = useCallback(
-    (hash: string) => {
+  const go = useCallback(
+    (id: string) => {
       setOpen(false);
-      const target = document.querySelector(hash);
-      target?.scrollIntoView({ behavior: "smooth" });
+      window.setTimeout(() => ws.jumpTo(id), 0);
     },
-    [setOpen]
+    [setOpen, ws]
   );
 
   const items = useMemo<PaletteItem[]>(() => {
-    const sectionItems: PaletteItem[] = [
-      {
-        id: "sec-projects",
-        group: "sections",
-        label: navT.projects,
-        hint: "#projetos",
-        keywords: "projetos projects work portfolio",
-        icon: "hash",
-        onSelect: () => jumpTo("#projetos"),
-      },
-      {
-        id: "sec-stack",
-        group: "sections",
-        label: navT.stack,
-        hint: "#stack",
-        keywords: "stack skills tools react swift kotlin java",
-        icon: "hash",
-        onSelect: () => jumpTo("#stack"),
-      },
-      {
-        id: "sec-journey",
-        group: "sections",
-        label: navT.journey,
-        hint: "#trajetoria",
-        keywords: "trajetoria journey timeline unijui ctism",
-        icon: "hash",
-        onSelect: () => jumpTo("#trajetoria"),
-      },
-      {
-        id: "sec-contact",
-        group: "sections",
-        label: navT.contact,
-        hint: "#contato",
-        keywords: "contato contact email linkedin github",
-        icon: "hash",
-        onSelect: () => jumpTo("#contato"),
-      },
+    const sections: PaletteItem[] = [
+      { id: "sec-home", group: "sections", label: "Home", hint: "#top", keywords: "home inicio topo alexandre", icon: "home", onSelect: () => go("top") },
+      { id: "sec-projects", group: "sections", label: navT.projects, hint: "#projetos", keywords: "projetos projects work portfolio", icon: "folder", onSelect: () => go("projetos") },
+      { id: "sec-stack", group: "sections", label: navT.stack, hint: "#stack", keywords: "stack skills tools ferramentas terminal react swift kotlin java", icon: "terminal", onSelect: () => go("stack") },
+      { id: "sec-journey", group: "sections", label: navT.journey, hint: "#trajetoria", keywords: "trajetoria journey timeline unijui ctism", icon: "journey", onSelect: () => go("trajetoria") },
+      { id: "sec-contact", group: "sections", label: navT.contact, hint: "#contato", keywords: "contato contact email linkedin github", icon: "mail", onSelect: () => go("contato") },
     ];
 
-    const projectItems: PaletteItem[] = projects.map((project) => ({
-      id: `proj-${project.slug}`,
+    const projectItems: PaletteItem[] = projects.map((p) => ({
+      id: `proj-${p.slug}`,
       group: "projects",
-      label: project.name,
-      hint: project.tech.slice(0, 3).join(" · "),
-      keywords: `${project.name} ${project.tech.join(" ")} ${project.platforms.join(" ")}`,
-      icon: "project",
-      onSelect: () => jumpTo(`#project-${project.slug}`),
+      label: p.name,
+      hint: p.subtitle[locale],
+      keywords: `${p.name} ${p.tech.join(" ")} ${p.platforms.join(" ")}`,
+      icon: projectIcon[p.slug],
+      onSelect: () => go(`project-${p.slug}`),
     }));
 
-    const actionItems: PaletteItem[] = [
+    const actions: PaletteItem[] = [
       {
         id: "act-copy-email",
         group: "actions",
         label: copied ? t.emailCopiedToast : t.copyEmail,
         hint: contactInfo.email,
         keywords: "email copiar copy contato mail",
-        icon: "copy",
+        icon: copied ? "check" : "copy",
         onSelect: () => {
           navigator.clipboard?.writeText(contactInfo.email).catch(() => {});
           setCopied(true);
@@ -125,7 +100,7 @@ function CommandPaletteDialog() {
         label: t.downloadResume,
         hint: "PDF",
         keywords: "curriculo resume pdf download cv",
-        icon: "download",
+        icon: "resume",
         onSelect: () => {
           setOpen(false);
           const link = document.createElement("a");
@@ -140,7 +115,7 @@ function CommandPaletteDialog() {
         label: t.switchLanguage,
         hint: locale === "pt" ? "PT → EN" : "EN → PT",
         keywords: "idioma language english portugues pt en",
-        icon: "lang",
+        icon: "doc",
         onSelect: () => {
           toggleLocale();
           setOpen(false);
@@ -150,9 +125,9 @@ function CommandPaletteDialog() {
         id: "act-github",
         group: "actions",
         label: "GitHub",
-        hint: "@alexandre-wayss",
+        hint: contactInfo.handle,
         keywords: "github repositorios code",
-        icon: "external",
+        icon: "github",
         onSelect: () => {
           setOpen(false);
           window.open(contactInfo.github, "_blank", "noopener,noreferrer");
@@ -164,7 +139,7 @@ function CommandPaletteDialog() {
         label: "LinkedIn",
         hint: "Alexandre Wayss",
         keywords: "linkedin perfil profile",
-        icon: "external",
+        icon: "linkedin",
         onSelect: () => {
           setOpen(false);
           window.open(contactInfo.linkedin, "_blank", "noopener,noreferrer");
@@ -172,21 +147,65 @@ function CommandPaletteDialog() {
       },
     ];
 
-    return [...sectionItems, ...projectItems, ...actionItems];
-  }, [copied, jumpTo, locale, navT, setOpen, t, toggleLocale]);
+    const desk: PaletteItem[] = [
+      {
+        id: "desk-radio",
+        group: "desk",
+        label: ws.radio.playing ? s.radioOff : s.radioOn,
+        hint: "lo-fi",
+        keywords: "radio musica music lofi lo-fi play tocar som",
+        icon: "tape",
+        onSelect: () => {
+          ws.radio.toggle();
+          setOpen(false);
+        },
+      },
+      {
+        id: "desk-light",
+        group: "desk",
+        label: ws.scene === "night" ? s.dayMode : s.nightMode,
+        hint: ui[locale].phases[ws.scene === "night" ? "dia" : "madrugada"],
+        keywords: "luz light dia day noite night madrugada cafe cibercafe tema theme dark",
+        icon: ws.scene === "night" ? "sun" : "moon",
+        onSelect: () => {
+          ws.setPref(ws.scene === "night" ? "day" : "night");
+          setOpen(false);
+        },
+      },
+      {
+        id: "desk-1987",
+        group: "desk",
+        label: s.bitmode,
+        hint: "1-bit",
+        keywords: "1987 hypercard 1-bit retro mac classico",
+        icon: "doc",
+        onSelect: () => {
+          ws.setBitmode(!ws.bitmode);
+          setOpen(false);
+        },
+      },
+    ];
+
+    // Same order as the groups on screen, so ↑↓ walks the list top to bottom.
+    return [...projectItems, ...sections, ...actions, ...desk];
+  }, [copied, go, locale, navT, s, setOpen, t, toggleLocale, ws]);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return items;
+    const q = normalize(query.trim());
+    if (!q) return items.filter((i) => i.id !== "desk-1987");
     return items.filter(
       (item) =>
-        item.label.toLowerCase().includes(q) ||
-        item.keywords.toLowerCase().includes(q) ||
-        (item.hint?.toLowerCase().includes(q) ?? false)
+        normalize(item.label).includes(q) ||
+        normalize(item.keywords).includes(q) ||
+        normalize(item.hint ?? "").includes(q)
     );
   }, [items, query]);
 
   const safeActiveIndex = filtered.length > 0 ? Math.min(activeIndex, filtered.length - 1) : 0;
+
+  useEffect(() => {
+    listRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView?.({ block: "nearest" });
+  }, [safeActiveIndex]);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "ArrowDown") {
@@ -194,63 +213,40 @@ function CommandPaletteDialog() {
       setActiveIndex((prev) => (filtered.length ? (prev + 1) % filtered.length : 0));
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
-      setActiveIndex((prev) =>
-        filtered.length ? (prev - 1 + filtered.length) % filtered.length : 0
-      );
+      setActiveIndex((prev) => (filtered.length ? (prev - 1 + filtered.length) % filtered.length : 0));
     } else if (event.key === "Enter" && filtered[safeActiveIndex]) {
       event.preventDefault();
       filtered[safeActiveIndex].onSelect();
     } else if (event.key === "Escape") {
       event.preventDefault();
       setOpen(false);
-    }
-  };
-
-  const renderIcon = (icon: PaletteItem["icon"]) => {
-    switch (icon) {
-      case "hash":
-        return <Hash className="h-4 w-4 text-muted" aria-hidden="true" />;
-      case "project":
-        return <FolderGit2 className="h-4 w-4 text-accent" aria-hidden="true" />;
-      case "copy":
-        return copied ? (
-          <Check className="h-4 w-4 text-status" aria-hidden="true" />
-        ) : (
-          <Copy className="h-4 w-4 text-muted" aria-hidden="true" />
-        );
-      case "download":
-        return <FileDown className="h-4 w-4 text-muted" aria-hidden="true" />;
-      case "lang":
-        return <Languages className="h-4 w-4 text-muted" aria-hidden="true" />;
-      case "external":
-        return <ArrowUpRight className="h-4 w-4 text-muted" aria-hidden="true" />;
+    } else if (event.key === "Tab") {
+      event.preventDefault();
+      inputRef.current?.focus();
     }
   };
 
   const groups: Array<{ key: PaletteItem["group"]; title: string }> = [
-    { key: "sections", title: t.sectionsGroup },
     { key: "projects", title: t.projectsGroup },
+    { key: "sections", title: t.sectionsGroup },
     { key: "actions", title: t.actionsGroup },
+    { key: "desk", title: s.viewGroup },
   ];
 
+  const activeId = filtered[safeActiveIndex] ? `spot-${filtered[safeActiveIndex].id}` : undefined;
+
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-20 backdrop-blur-sm sm:pt-28"
-      onClick={() => setOpen(false)}
-      onKeyDown={handleKeyDown}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Command palette"
-        className="surface-card-elevated w-full max-w-xl overflow-hidden rounded-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center gap-3 border-b border-white/[0.08] px-4 py-3.5">
-          <Search className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
+    <div className="scrim spot-scrim" onPointerDown={(e) => e.target === e.currentTarget && setOpen(false)} onKeyDown={handleKeyDown}>
+      <div role="dialog" aria-modal="true" aria-label={t.dialogLabel} className="win spotlight">
+        <div className="spot-q">
+          <PixelIcon name="search" size={24} />
           <input
             ref={inputRef}
             type="text"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="spot-list"
+            aria-activedescendant={activeId}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -258,53 +254,43 @@ function CommandPaletteDialog() {
             }}
             placeholder={t.placeholder}
             aria-label={t.placeholder}
-            className="w-full bg-transparent text-sm text-ink placeholder:text-subtle focus:outline-none"
+            autoComplete="off"
+            spellCheck={false}
           />
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            aria-label={navT.closeMenu}
-            className="rounded-md p-1 text-muted transition-colors hover:bg-white/[0.06] hover:text-ink"
-          >
-            <X className="h-4 w-4" aria-hidden="true" />
+          <button type="button" className="spot-esc" onClick={() => setOpen(false)} aria-label={navT.closeMenu}>
+            esc
           </button>
         </div>
 
-        <div className="max-h-80 overflow-y-auto p-2">
+        <div className="spot-list" id="spot-list" role="listbox" aria-label={t.dialogLabel} ref={listRef}>
           {filtered.length === 0 ? (
-            <p className="px-3 py-8 text-center text-sm text-muted">{t.empty}</p>
+            <p className="spot-empty">{t.empty}</p>
           ) : (
             groups.map((group) => {
               const groupItems = filtered.filter((item) => item.group === group.key);
               if (groupItems.length === 0) return null;
               return (
-                <div key={group.key} className="mb-2 last:mb-0">
-                  <div className="px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-subtle">
+                <div key={group.key} role="group" aria-label={group.title} className="spot-group">
+                  <div className="spot-group-title" aria-hidden="true">
                     {group.title}
                   </div>
                   {groupItems.map((item) => {
                     const idx = filtered.indexOf(item);
                     const isActive = idx === safeActiveIndex;
                     return (
-                      <button
+                      <div
                         key={item.id}
-                        type="button"
-                        onMouseEnter={() => setActiveIndex(idx)}
+                        id={`spot-${item.id}`}
+                        role="option"
+                        aria-selected={isActive}
+                        className="spot-res"
+                        onMouseMove={() => setActiveIndex(idx)}
                         onClick={item.onSelect}
-                        className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
-                          isActive
-                            ? "bg-white/[0.08] text-ink"
-                            : "text-muted hover:bg-white/[0.04] hover:text-ink"
-                        }`}
                       >
-                        <span className="flex items-center gap-3">
-                          {renderIcon(item.icon)}
-                          <span className="font-medium text-ink">{item.label}</span>
-                        </span>
-                        {item.hint && (
-                          <span className="font-mono text-xs text-subtle">{item.hint}</span>
-                        )}
-                      </button>
+                        <PixelIcon name={item.icon} size={24} />
+                        <span className="spot-label">{item.label}</span>
+                        {item.hint && <small className="spot-hint">{item.hint}</small>}
+                      </div>
                     );
                   })}
                 </div>
@@ -313,8 +299,8 @@ function CommandPaletteDialog() {
           )}
         </div>
 
-        <div className="border-t border-white/[0.06] bg-canvas/60 px-4 py-2 font-mono text-[11px] text-subtle">
-          {t.shortcutHint}
+        <div className="spot-foot">
+          {t.shortcutHint} · {locale === "pt" ? "tente “1987”" : "try “1987”"}
         </div>
       </div>
     </div>
@@ -323,5 +309,5 @@ function CommandPaletteDialog() {
 
 export function CommandPalette() {
   const { open } = useCommandPalette();
-  return open ? <CommandPaletteDialog /> : null;
+  return open ? <SpotlightDialog /> : null;
 }

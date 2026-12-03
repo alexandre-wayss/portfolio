@@ -30,18 +30,21 @@ describe("portfolio content data", () => {
       }
 
       expect(project.media.length).toBeGreaterThanOrEqual(1);
+      expect(project.plate).toMatch(/^#[0-9a-f]{6}$/);
       for (const media of project.media) {
         const assetPath = path.join(publicDir, media.src.replace(/^\//, ""));
         expect(fs.existsSync(assetPath)).toBe(true);
+        expect(media.width).toBeGreaterThan(0);
+        expect(media.height).toBeGreaterThan(0);
         expect(media.alt.pt.trim().length).toBeGreaterThan(5);
         expect(media.alt.en.trim().length).toBeGreaterThan(5);
+        expect(media.caption.pt.trim()).not.toBe("");
+        expect(media.caption.en.trim()).not.toBe("");
 
-        if (media.mobileOverlaySrc) {
-          const mobilePath = path.join(
-            publicDir,
-            media.mobileOverlaySrc.replace(/^\//, "")
-          );
-          expect(fs.existsSync(mobilePath)).toBe(true);
+        if (media.kind === "video") {
+          expect(media.src.endsWith(".mp4")).toBe(true);
+          expect(media.poster).toBeTruthy();
+          expect(fs.existsSync(path.join(publicDir, media.poster!.replace(/^\//, "")))).toBe(true);
         }
       }
     }
@@ -76,7 +79,7 @@ describe("portfolio content data", () => {
     ).toBe(true);
     expect(fs.existsSync(path.join(publicDir, "og-image.png"))).toBe(true);
     expect(timeline.length).toBeGreaterThanOrEqual(4);
-    expect(dictionary.pt.hero.titleStart).toBeTruthy();
-    expect(dictionary.en.hero.titleStart).toBeTruthy();
+    expect(dictionary.pt.hero.statement).toBeTruthy();
+    expect(dictionary.en.hero.statement).toBeTruthy();
   });
 });

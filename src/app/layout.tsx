@@ -1,53 +1,57 @@
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { CadernoSearch } from "@/components/CadernoControls";
 import { Providers } from "@/components/Providers";
-import "./globals.css";
+import { siteTitle } from "@/content/data";
+import "./caderno.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-plus-jakarta",
-  weight: ["500", "600", "700", "800"],
+const rethink = localFont({
+  src: "./fonts/rethink-sans.woff2",
+  weight: "400 700",
+  variable: "--font-caderno",
+  display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  weight: ["400", "500", "600"],
-});
+// Restore theme before paint. Explicit preview-style URLs can also set theme and language.
+const preferenceScript = `try{var q=new URLSearchParams(location.search),t=q.get("tone"),l=q.get("lang"),s=window.localStorage;if(t==="paper"||t==="late")s.setItem("portfolio-theme",t);if(l==="pt"||l==="en")s.setItem("portfolio-locale",l);if(s.getItem("portfolio-theme")==="late")document.documentElement.dataset.theme="late"}catch(e){}`;
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  weight: ["400", "500", "600"],
-});
+const description =
+  "Portfólio de Alexandre Wayss, estudante de Ciência da Computação na UNIJUÍ. Apps nativos para macOS e Android e aplicações web, do esboço ao release público.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://alexandre-wayss.vercel.app"),
-  title: "Alexandre Wayss — Desenvolvedor · Web, macOS & Android",
-  description:
-    "Portfólio de Alexandre Wayss — Estudante de Ciência da Computação (UNIJUÍ) e técnico pelo CTISM/UFSM. Apps nativos para macOS e Android e aplicações web em React.",
+  title: siteTitle.pt,
+  description,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Alexandre Wayss — Desenvolvedor · Web, macOS & Android",
+    title: siteTitle.pt,
     description:
-      "Produtos reais de ponta a ponta: interfaces web, apps nativos para macOS e Android, testes automatizados e releases públicos.",
+      "masterSync, Brisa, masterStudy e Appetit: produtos reais com telas capturadas, releases públicos e testes automatizados.",
     type: "website",
     locale: "pt_BR",
+    alternateLocale: ["en_US"],
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Alexandre Wayss — Portfólio de Desenvolvimento",
+        alt: "Alexandre Wayss, portfólio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Alexandre Wayss — Desenvolvedor · Web, macOS & Android",
-    description:
-      "Produtos reais de ponta a ponta: masterSync, Brisa, masterStudy e Appetit.",
+    title: siteTitle.pt,
+    description: "masterSync, Brisa, masterStudy e Appetit.",
     images: ["/og-image.png"],
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf9f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#11100e" },
+  ],
 };
 
 export default function RootLayout({
@@ -58,10 +62,18 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable} h-full`}
+      className={rethink.variable}
+      data-theme="paper"
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-canvas text-ink antialiased selection:bg-accent/25 selection:text-ink">
-        <Providers>{children}</Providers>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: preferenceScript }} />
+      </head>
+      <body>
+        <Providers>
+          {children}
+          <CadernoSearch />
+        </Providers>
       </body>
     </html>
   );

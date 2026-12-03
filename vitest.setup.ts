@@ -51,6 +51,16 @@ if (typeof window !== "undefined") {
     });
   }
 
+  // jsdom has no media playback; the site only pauses/plays muted loops.
+  Object.defineProperty(window.HTMLMediaElement.prototype, "pause", {
+    configurable: true,
+    value: () => {},
+  });
+  Object.defineProperty(window.HTMLMediaElement.prototype, "play", {
+    configurable: true,
+    value: () => Promise.resolve(),
+  });
+
   if (!window.scrollTo) {
     window.scrollTo = () => {};
   }
