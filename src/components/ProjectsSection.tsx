@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowDownToLine, ArrowUpRight, Code2, Globe } from "lucide-react";
-import { dictionary, projects } from "@/content/data";
+import { dictionary, extraProjects, projects } from "@/content/data";
 import type { Locale, Platform, Project } from "@/content/types";
 import { DeviceFrame } from "./DeviceFrame";
 import { useLanguage } from "./Providers";
@@ -248,6 +248,49 @@ export function ProjectsSection() {
               reversed={index % 2 === 1}
             />
           ))}
+        </div>
+
+        {/* Secondary GitHub repositories */}
+        <div className="mt-14">
+          <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-subtle">
+            {t.alsoHeading}
+          </h3>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {extraProjects.map((extra) => (
+              <a
+                key={extra.id}
+                href={extra.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="surface-card group flex flex-col justify-between rounded-2xl p-5 transition-colors hover:border-white/20 hover:bg-surface-2"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <h4 className="font-display text-lg font-semibold text-ink">
+                      {extra.name}
+                    </h4>
+                    <span className="inline-flex items-center gap-1 font-mono text-xs text-muted transition-colors group-hover:text-accent">
+                      <span>{extra.label[locale]}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    {extra.description[locale]}
+                  </p>
+                </div>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {extra.tech.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md border border-white/[0.06] bg-canvas/70 px-2 py-0.5 font-mono text-[11px] text-subtle"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import { Compass, Database, Globe, Laptop, ShieldCheck } from "lucide-react";
-import { currentlyDeepening, dictionary, stackGroups } from "@/content/data";
+import { ArrowUpRight, Compass, Database, Globe, Laptop, ShieldCheck } from "lucide-react";
+import { contactInfo, currentlyDeepening, dictionary, stackGroups } from "@/content/data";
 import type { StackGroup } from "@/content/types";
 import { useLanguage } from "./Providers";
 
@@ -106,6 +106,16 @@ export function StackSection() {
               ))}
             </div>
           </div>
+
+          <a
+            href={contactInfo.roadmap}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-medium text-ink transition-colors hover:text-accent"
+          >
+            <span>{t.deepeningCta}</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>
