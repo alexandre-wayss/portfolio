@@ -598,7 +598,7 @@ export const stackGroups: StackGroup[] = [
   },
 ];
 
-export const currentlyStudying = ["Docker", "AWS", "SRE"];
+export const currentlyStudying = ["Docker", "AWS", "SRE", "React", "Spring Boot"];
 
 export const principles: Principle[] = [
   {

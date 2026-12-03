@@ -21,9 +21,9 @@ export const projectContributions: Record<ProjectSlug, Localized> = {
 
 export const cadernoCopy = {
   pt: {
-    intro: "Desenvolvo apps para macOS, Android e web. No",
-    introEnd: "conecto o Android ao Mac pela rede local.",
-    educationIntro: "Estudo Ciência da Computação na UNIJUÍ. Comecei a programar para a web no curso técnico do CTISM/UFSM.",
+    intro: "Desenvolvo apps para macOS, Android e web. Criei o",
+    introEnd: "um app que conecta o Android ao Mac pela rede local.",
+    educationIntro: "Estudo Ciência da Computação na UNIJUÍ e comecei a desenvolver para a web no curso técnico em Informática para Internet do CTISM/UFSM.",
     availability: "Estou procurando estágio em desenvolvimento.",
     skip: "Pular para o conteúdo",
     projects: "Projetos",
@@ -51,10 +51,10 @@ export const cadernoCopy = {
     changeTheme: "Trocar tema",
   },
   en: {
-    intro: "I build apps for macOS, Android, and the web. With",
-    introEnd: "I connect Android to the Mac over a local network.",
-    educationIntro: "I study Computer Science at UNIJUÍ. I started building for the web in the technical program at CTISM/UFSM.",
-    availability: "I’m looking for a software development internship.",
+    intro: "I build apps for macOS, Android, and the web. I created",
+    introEnd: "an app that connects Android phones to Macs over a local network.",
+    educationIntro: "I’m studying Computer Science at UNIJUÍ and got my start in web development during my technical training at CTISM/UFSM.",
+    availability: "I’m seeking a software development internship.",
     skip: "Skip to content",
     projects: "Projects",
     resume: "Résumé",

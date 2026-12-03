@@ -61,52 +61,58 @@ function Profile() {
   );
 }
 
-function ProfileFacts() {
+function ProfileStack() {
   const { locale } = useLanguage();
   const copy = cadernoCopy[locale];
 
   return (
-    <>
-      <section className="caderno-facts" id="stack" aria-labelledby="stack-titulo">
-        <h2 id="stack-titulo">Stack</h2>
-        <dl>
-          {stackGroups.map((group) => (
-            <div className="caderno-fact-row" key={group.id}>
-              <dt>{group.title[locale]}</dt>
-              <dd>
-                <ul className="caderno-fact-links" role="list">
-                  {group.items.map(({ name, project }) => (
-                    <li key={name}>
-                      {project ? <Link href={projectUrl(project)}>{name}</Link> : name}
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          ))}
-          <div className="caderno-fact-row">
-            <dt>{copy.studying}</dt>
+    <section className="caderno-facts" id="stack" aria-labelledby="stack-titulo">
+      <h2 id="stack-titulo">Stack</h2>
+      <dl>
+        {stackGroups.map((group) => (
+          <div className="caderno-fact-row" key={group.id}>
+            <dt>{group.title[locale]}</dt>
             <dd>
-              <p>{currentlyStudying.join(" · ")}</p>
+              <ul className="caderno-fact-links" role="list">
+                {group.items.map(({ name, project }) => (
+                  <li key={name}>
+                    {project ? <Link href={projectUrl(project)}>{name}</Link> : name}
+                  </li>
+                ))}
+              </ul>
             </dd>
           </div>
-        </dl>
-      </section>
-      <section className="caderno-facts" id="formacao" aria-labelledby="formacao-titulo">
-        <h2 id="formacao-titulo">{copy.education}</h2>
-        <dl>
-          {education.map((entry) => (
-            <div className="caderno-fact-row" key={entry.org}>
-              <dt>{entry.org}</dt>
-              <dd>
-                <p>{entry.title[locale]}</p>
-                <p className="caderno-meta">{entry.period[locale]}</p>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-    </>
+        ))}
+        <div className="caderno-fact-row">
+          <dt>{copy.studying}</dt>
+          <dd>
+            <p>{currentlyStudying.join(" · ")}</p>
+          </dd>
+        </div>
+      </dl>
+    </section>
+  );
+}
+
+function ProfileEducation() {
+  const { locale } = useLanguage();
+  const copy = cadernoCopy[locale];
+
+  return (
+    <section className="caderno-facts" id="formacao" aria-labelledby="formacao-titulo">
+      <h2 id="formacao-titulo">{copy.education}</h2>
+      <dl>
+        {education.map((entry) => (
+          <div className="caderno-fact-row" key={entry.org}>
+            <dt>{entry.org}</dt>
+            <dd>
+              <p>{entry.title[locale]}</p>
+              <p className="caderno-meta">{entry.period[locale]}</p>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }
 
@@ -120,6 +126,7 @@ export function Caderno() {
       <a className="caderno-skip" href="#conteudo">{copy.skip}</a>
       <main className="caderno-wrap" id="conteudo">
         <Profile />
+        <ProfileStack />
         <section className="caderno-work" id="projetos" aria-labelledby="projetos-titulo">
           <h2 id="projetos-titulo">{copy.projects}</h2>
           <ul className="caderno-project-list" role="list">
@@ -142,7 +149,7 @@ export function Caderno() {
             })}
           </ul>
         </section>
-        <ProfileFacts />
+        <ProfileEducation />
         <CadernoFooter />
       </main>
     </>
