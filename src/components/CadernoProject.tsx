@@ -89,7 +89,7 @@ export function CadernoProject({ project }: { project: Project }) {
         <article className="caderno-detail">
           <header className="caderno-detail-heading">
             {project.slug !== "appetit" && (
-              <Image className="caderno-detail-icon" src={`/projects/${project.slug}/icon.webp`} width={40} height={40} alt="" />
+              <Image className="caderno-detail-icon" src={project.slug === "nutritionistapi" ? "/projects/nutritionistapi/icon.svg" : `/projects/${project.slug}/icon.webp`} width={40} height={40} alt="" />
             )}
             <h1>{project.name}</h1>
             <p className="caderno-detail-subtitle">{project.subtitle[locale]}.</p>

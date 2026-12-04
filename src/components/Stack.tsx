@@ -15,6 +15,7 @@ function MediaViewer({ project, locale }: { project: Project; locale: Locale }) 
   const d = dictionary[locale].projectsSection;
   const t = ui[locale].projects;
   const media = project.media[index];
+  if (!media) return null;
 
   return (
     <div className="media" role="group" aria-label={`${d.screensLabel} ${project.name}`}>

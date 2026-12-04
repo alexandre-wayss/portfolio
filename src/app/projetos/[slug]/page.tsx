@@ -8,7 +8,7 @@ type ProjectPageProps = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
-// Export the four known projects as standalone HTML pages.
+// Export each project as a standalone HTML page.
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
 }

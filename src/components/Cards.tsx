@@ -124,7 +124,7 @@ export function ToolsTerminal() {
 
   return (
     <section id="stack" className="win pile term" aria-labelledby="stack-title">
-      <TitleBar title={`${t.title} — ${ui[locale].cardOf(6, CARD_IDS.length).toLowerCase()}`} />
+      <TitleBar title={`${t.title} — ${ui[locale].cardOf(CARD_IDS.indexOf("stack") + 1, CARD_IDS.length).toLowerCase()}`} />
       <div className="scr">
         <h2 id="stack-title">{d.title}</h2>
         <p className="term-dim">{d.intro}</p>
@@ -222,7 +222,7 @@ export function JourneyCard() {
   const d = dictionary[locale].journeySection;
   return (
     <section id="trajetoria" className="win pile journey" aria-labelledby="journey-title">
-      <TitleBar title={`${d.title} — ${ui[locale].cardOf(7, CARD_IDS.length).toLowerCase()}`} />
+      <TitleBar title={`${d.title} — ${ui[locale].cardOf(CARD_IDS.indexOf("trajetoria") + 1, CARD_IDS.length).toLowerCase()}`} />
       <div className="journey-body">
         <div className="journey-l">
           <h2 id="journey-title">{d.title}</h2>

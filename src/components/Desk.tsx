@@ -15,6 +15,7 @@ export const projectIcon: Record<string, PixelIconName> = {
   brisa: "brisa",
   masterstudy: "study",
   appetit: "appetit",
+  nutritionistapi: "terminal",
 };
 
 function DeskClock() {

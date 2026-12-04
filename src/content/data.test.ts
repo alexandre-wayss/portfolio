@@ -13,12 +13,13 @@ import {
 const publicDir = path.resolve(process.cwd(), "public");
 
 describe("portfolio content data", () => {
-  it("lists the 4 featured projects in the expected order", () => {
+  it("lists the featured projects in the expected order", () => {
     expect(projects.map((p) => p.slug)).toEqual([
       "mastersync",
       "brisa",
       "masterstudy",
       "appetit",
+      "nutritionistapi",
     ]);
   });
 
@@ -29,7 +30,9 @@ describe("portfolio content data", () => {
         expect(link.href.startsWith("https://")).toBe(true);
       }
 
-      expect(project.media.length).toBeGreaterThanOrEqual(1);
+      if (!project.platforms.includes("backend")) {
+        expect(project.media.length).toBeGreaterThanOrEqual(1);
+      }
       expect(project.plate).toMatch(/^#[0-9a-f]{6}$/);
       for (const media of project.media) {
         const assetPath = path.join(publicDir, media.src.replace(/^\//, ""));

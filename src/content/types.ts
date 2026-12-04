@@ -2,12 +2,12 @@ export type Locale = "pt" | "en";
 
 export type Localized<T = string> = Record<Locale, T>;
 
-export type Platform = "web" | "macos" | "android";
+export type Platform = "web" | "macos" | "android" | "backend";
 
-export type ProjectSlug = "mastersync" | "brisa" | "masterstudy" | "appetit";
+export type ProjectSlug = "mastersync" | "brisa" | "masterstudy" | "appetit" | "nutritionistapi";
 
 export interface ProjectLink {
-  kind: "live" | "code" | "download";
+  kind: "live" | "code" | "download" | "docs";
   href: string;
   label: Localized;
 }

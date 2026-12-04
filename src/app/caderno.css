@@ -160,6 +160,8 @@ svg { flex-shrink: 0; }
 .cover-mastersync img { width: 37%; max-height: calc(100% - 16px); object-fit: contain; }
 .cover-brisa { background: #17211e; }
 .cover-brisa img { width: 18%; }
+.cover-nutritionistapi { background: #421529; }
+.cover-nutritionistapi img { width: 18%; }
 .cover-masterstudy { background: #2c211b; }
 .cover-appetit { background: #dfd4c1; }
 .cover-masterstudy img, .cover-appetit img {

@@ -179,6 +179,7 @@ export const platformLabel: Record<Project["platforms"][number], string> = {
   web: "Web",
   macos: "macOS",
   android: "Android",
+  backend: "Backend",
 };
 
 export const projects: Project[] = [
@@ -527,6 +528,40 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "nutritionistapi",
+    name: "NutritionistAPI",
+    platforms: ["backend"],
+    plate: "#421529",
+    plateTone: "dark",
+    context: { pt: "Projeto pessoal", en: "Personal project" },
+    subtitle: {
+      pt: "API REST para gestão de consultórios de nutrição",
+      en: "REST API for nutrition clinics",
+    },
+    summary: {
+      pt: "A API reúne cadastro de pacientes, prontuário, histórico de medidas, planos alimentares versionados e um catálogo de alimentos. Cada consultório acessa os próprios registros. O projeto usa dados fictícios.",
+      en: "The API covers patient registration, clinical records, measurement history, versioned meal plans, and a food catalog. Each clinic can access its own records. The project uses fictional data.",
+    },
+    highlights: {
+      pt: [
+        "Validei tokens JWT emitidos pelo Keycloak e apliquei permissões por papel e consultório, com trilha de auditoria.",
+        "Modelei a publicação de planos alimentares com controle de concorrência e preservei o histórico das versões.",
+        "Documentei as operações em OpenAPI e escrevi testes de integração com PostgreSQL via Testcontainers.",
+      ],
+      en: [
+        "Validated JWTs issued by Keycloak and enforced clinic-level and role-based permissions, with an audit trail.",
+        "Added concurrency controls to meal plan publishing and preserved version history.",
+        "Documented the endpoints in OpenAPI and wrote PostgreSQL integration tests with Testcontainers.",
+      ],
+    },
+    tech: ["Java", "Spring Boot", "PostgreSQL", "Keycloak", "OpenAPI", "Docker", "Testcontainers"],
+    links: [
+      { kind: "code", href: "https://github.com/alexandre-wayss/nutritionistapi", label: { pt: "Código", en: "Code" } },
+      { kind: "docs", href: "https://github.com/alexandre-wayss/nutritionistapi/blob/main/openapi/openapi.yaml", label: { pt: "Especificação OpenAPI", en: "OpenAPI specification" } },
+    ],
+    media: [],
+  },
 ];
 
 export const extraProjects: ExtraProject[] = [
@@ -581,8 +616,11 @@ export const stackGroups: StackGroup[] = [
     title: { pt: "Dados e integração", en: "Data and integration" },
     items: [
       { name: "Supabase", project: "masterstudy" },
+      { name: "Java", project: "nutritionistapi" },
+      { name: "Spring Boot", project: "nutritionistapi" },
+      { name: "PostgreSQL", project: "nutritionistapi" },
       { name: "SQLite e SQL" },
-      { name: "APIs REST", project: "appetit" },
+      { name: "APIs REST", project: "nutritionistapi" },
     ],
   },
   {

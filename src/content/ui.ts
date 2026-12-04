@@ -324,6 +324,7 @@ export const CARD_IDS = [
   "project-brisa",
   "project-masterstudy",
   "project-appetit",
+  "project-nutritionistapi",
   "stack",
   "trajetoria",
   "contato",

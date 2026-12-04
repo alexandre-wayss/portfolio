@@ -17,6 +17,10 @@ export const projectContributions: Record<ProjectSlug, Localized> = {
     pt: "Em equipe, integrei o checkout e o acompanhamento de pedidos à API.",
     en: "On a team, I connected checkout and order tracking to the API.",
   },
+  nutritionistapi: {
+    pt: "Implementei o isolamento dos dados por consultório e o versionamento de planos alimentares.",
+    en: "I isolated clinic data and implemented meal plan versioning.",
+  },
 };
 
 export const cadernoCopy = {

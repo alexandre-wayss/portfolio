@@ -24,10 +24,11 @@ function ProjectCover({ project }: { project: Project }) {
   const illustrations = {
     mastersync: { src: "/projects/mastersync/sculpture.webp", width: 720, height: 510, eager: true },
     brisa: { src: "/projects/brisa/icon.webp", width: 240, height: 240, eager: false },
+    nutritionistapi: { src: "/projects/nutritionistapi/icon.svg", width: 64, height: 64, eager: false },
   };
 
   let contents;
-  if (slug === "mastersync" || slug === "brisa") {
+  if (slug === "mastersync" || slug === "brisa" || slug === "nutritionistapi") {
     const { src, width, height, eager } = illustrations[slug];
     contents = <Image src={src} alt="" width={width} height={height} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} />;
   } else {

@@ -41,11 +41,12 @@ describe("Wayss.stack portfolio", () => {
     const hrefs = within(index)
       .getAllByRole("link")
       .map((link) => link.getAttribute("href"));
-    expect(hrefs.slice(0, 4)).toEqual([
+    expect(hrefs.slice(0, 5)).toEqual([
       "#project-mastersync",
       "#project-brisa",
       "#project-masterstudy",
       "#project-appetit",
+      "#project-nutritionistapi",
     ]);
     expect(hrefs).toContain("#also");
   });
@@ -56,7 +57,7 @@ describe("Wayss.stack portfolio", () => {
 
     const projectsRegion = document.getElementById("projetos")!;
     const cards = within(projectsRegion).getAllByRole("article");
-    expect(cards).toHaveLength(4);
+    expect(cards).toHaveLength(5);
 
     const masterSync = within(projectsRegion).getByRole("article", { name: "masterSync" });
     const screens = within(masterSync).getByRole("group", { name: "Telas do masterSync" });
@@ -122,7 +123,7 @@ describe("Wayss.stack portfolio", () => {
 
     await user.click(screen.getByRole("button", { name: "Cartão" }));
     const menu = screen.getByRole("menu", { name: "Cartão" });
-    expect(within(menu).getAllByRole("menuitemradio")).toHaveLength(8);
+    expect(within(menu).getAllByRole("menuitemradio")).toHaveLength(9);
 
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
